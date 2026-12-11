@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+ENV/
+
+# Django
+*.db
+*.sqlite3
+/media/
+/staticfiles/
+/local_settings.py
+
+# Secretos (nunca subir)
+.env
+.env.local
+.env.production
+.env.*
+!.env.example
+
+# Respaldo local de seguridad (nunca subir)
+/backup_ia/
+.backup_ts
+
+# Pruebas y cobertura
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

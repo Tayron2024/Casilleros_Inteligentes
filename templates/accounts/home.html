@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SmartLock · Casilleros inteligentes{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Casilleros inteligentes</span>
+    <h1>Tu casillero, <span>abierto con un toque.</span></h1>
+    <p class="hero-lead">
+      SmartLock conecta tu cuenta con un casillero físico: reserva el tuyo,
+      recibe un código personal y ábrelo desde el navegador. El estado de la
+      puerta y la conexión del dispositivo se actualizan en tiempo real.
+    </p>
+
+    <div class="hero-actions">
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary" href="{% if user.is_staff %}{% url 'gestion' %}{% else %}{% url 'sala' %}{% endif %}">
+          {% if user.is_staff %}Ir al panel{% else %}Abrir mi sala{% endif %}
+        </a>
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'login' %}">Iniciar sesión</a>
+        <a class="btn btn-ghost" href="{% url 'register' %}">Crear cuenta</a>
+      {% endif %}
+    </div>
+
+    <ul class="hero-points">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+        Reserva y libera tu casillero cuando quieras
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+        Apertura remota con confirmación del dispositivo
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+        Cada usuario solo ve su propio casillero
+      </li>
+    </ul>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-locker" id="hero-locker">
+      <div class="hero-locker-top">
+        <span class="hero-plate">SMARTLOCK</span>
+        <span class="hero-led"></span>
+      </div>
+      <div class="hero-door" id="hero-door">
+        <span class="hero-handle"></span>
+      </div>
+      <span class="hero-bolt"></span>
+      <div class="hero-locker-bottom">
+        <span>Nº 01</span>
+        <span>En línea</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="features-title">
+  <div class="section-head">
+    <h2 id="features-title">Seguridad sin complicaciones</h2>
+    <p>Todo el control de acceso ocurre en el servidor. El navegador nunca habla directamente con el hardware.</p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </span>
+      <h3>Acceso autenticado</h3>
+      <p>Inicio de sesión con Django, bloqueo temporal tras intentos fallidos y rutas protegidas por rol.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      </span>
+      <h3>Estado en tiempo real</h3>
+      <p>El panel consulta el estado de los casilleros cada pocos segundos y refleja la puerta y la conexión.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h9l4 2v16"/><path d="M3 21h18"/><circle cx="12" cy="12" r="1"/></svg>
+      </span>
+      <h3>Apertura verificada</h3>
+      <p>El comando viaja por MQTT y solo se da por completado cuando el dispositivo confirma la acción.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="steps-title">
+  <div class="section-head">
+    <h2 id="steps-title">Cómo funciona</h2>
+    <p>Tres pasos entre tu cuenta y el casillero físico.</p>
+  </div>
+  <div class="steps">
+    <article class="step">
+      <h3>Crea tu cuenta</h3>
+      <p>Regístrate con usuario, correo y contraseña. El administrador puede asignarte un casillero.</p>
+    </article>
+    <article class="step">
+      <h3>Reserva o sincroniza</h3>
+      <p>Elige un casillero libre y recibe tu código, o vincula el casillero que te asignaron con el PIN.</p>
+    </article>
+    <article class="step">
+      <h3>Abre y cierra</h3>
+      <p>Desde la sala envías la orden, ves la confirmación del dispositivo y el estado de la puerta.</p>
+    </article>
+  </div>
+</section>
+
+<section class="cta">
+  <div>
+    <h2>¿Listo para usar tu casillero?</h2>
+    <p>Accede con tu cuenta y revisa la disponibilidad en tu sala.</p>
+  </div>
+  <div class="cta-actions">
+    {% if user.is_authenticated %}
+      <a class="btn btn-primary" href="{% url 'sala' %}">Ir a mi sala</a>
+    {% else %}
+      <a class="btn btn-primary" href="{% url 'login' %}">Iniciar sesión</a>
+      <a class="btn btn-ghost" href="{% url 'register' %}">Crear cuenta</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/vendor/anime.min.js' %}"></script>
+  <script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

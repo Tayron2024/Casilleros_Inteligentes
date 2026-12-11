@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Iniciar sesión · SmartLock{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block nav %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block main_class %}{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  {% include 'accounts/_auth_scene.html' %}
+
+  <section class="auth-card" aria-labelledby="login-title">
+    <a class="auth-brand" href="{% url 'home' %}">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </span>
+      SmartLock
+    </a>
+
+    <h1 id="login-title">Bienvenido de nuevo</h1>
+    <p class="auth-sub">Accede para gestionar tu casillero.</p>
+
+    {% if error %}
+      <p class="form-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form id="login-form" method="post" action="{% url 'login' %}" novalidate>
+      {% csrf_token %}
+      {% if request.GET.next %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
+      {% endif %}
+
+      {% if form.non_field_errors %}
+        <p class="form-error" role="alert">{{ form.non_field_errors.0 }}</p>
+      {% endif %}
+
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        {{ form.username }}
+        {% if form.username.errors %}<p class="error">{{ form.username.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        <div class="password-wrap">
+          {{ form.password }}
+          <button class="password-toggle" type="button" data-target="{{ form.password.id_for_label }}" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        {% if form.password.errors %}<p class="error">{{ form.password.errors.0 }}</p>{% endif %}
+      </div>
+
+      <p class="form-error hidden" id="client-error" role="alert"></p>
+
+      <button class="btn btn-primary" type="submit" id="auth-submit">Entrar</button>
+    </form>
+
+    <p class="auth-foot"><a href="{% url 'password_reset' %}">¿Olvidaste tu contraseña?</a></p>
+    <div class="auth-divider">¿Aún no tienes cuenta?</div>
+    <p class="auth-foot" style="margin-top:0"><a href="{% url 'register' %}">Crear una cuenta nueva</a></p>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/vendor/anime.min.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

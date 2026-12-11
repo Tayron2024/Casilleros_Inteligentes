@@ -1,0 +1,53 @@
+# Override de desarrollo: se carga automáticamente con `docker compose up`.
+# Publica db/mqtt solo en loopback y usa settings de desarrollo.
+services:
+  db:
+    ports:
+      - "127.0.0.1:5433:5432"
+
+  mqtt:
+    ports:
+      - "127.0.0.1:1884:1883"
+
+  migrate:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DEBUG: "True"
+    volumes:
+      - .:/app
+
+  web:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DEBUG: "True"
+      SECURE_SSL_REDIRECT: "False"
+      SESSION_COOKIE_SECURE: "False"
+      CSRF_COOKIE_SECURE: "False"
+    volumes:
+      - .:/app
+
+  command_expirer:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DEBUG: "True"
+    volumes:
+      - .:/app
+
+  mqtt_worker:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DEBUG: "True"
+    volumes:
+      - .:/app
+
+  simulator:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DEBUG: "True"
+    volumes:
+      - .:/app
+
+  device_gateway:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 9101 --reload
+    volumes:
+      - ./services/device_gateway:/app

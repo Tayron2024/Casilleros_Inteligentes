@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Crear cuenta · SmartLock{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block nav %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block main_class %}{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  {% include 'accounts/_auth_scene.html' %}
+
+  <section class="auth-card" aria-labelledby="register-title">
+    <a class="auth-brand" href="{% url 'home' %}">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </span>
+      SmartLock
+    </a>
+
+    <h1 id="register-title">Crea tu cuenta</h1>
+    <p class="auth-sub">Un usuario, un casillero, acceso seguro.</p>
+
+    {% if error %}
+      <p class="form-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form id="register-form" method="post" action="{% url 'register' %}" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <p class="form-error" role="alert">{{ form.non_field_errors.0 }}</p>
+      {% endif %}
+
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        {{ form.username }}
+        {% if form.username.errors %}<p class="error">{{ form.username.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+        {{ form.email }}
+        {% if form.email.errors %}<p class="error">{{ form.email.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+        <div class="password-wrap">
+          {{ form.password1 }}
+          <button class="password-toggle" type="button" data-target="{{ form.password1.id_for_label }}" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        {% if form.password1.errors %}<p class="error">{{ form.password1.errors.0 }}</p>{% endif %}
+        {% if form.password1.help_text %}<div class="help">{{ form.password1.help_text|safe }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+        <div class="password-wrap">
+          {{ form.password2 }}
+          <button class="password-toggle" type="button" data-target="{{ form.password2.id_for_label }}" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        {% if form.password2.errors %}<p class="error">{{ form.password2.errors.0 }}</p>{% endif %}
+      </div>
+
+      <p class="form-error hidden" id="client-error" role="alert"></p>
+
+      <button class="btn btn-primary" type="submit" id="auth-submit">Crear cuenta</button>
+    </form>
+
+    <p class="auth-foot">¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/vendor/anime.min.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}
